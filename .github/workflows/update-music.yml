@@ -23,11 +23,12 @@ jobs:
 
       - name: Commit and push if changed
         run: |
-            git config --local user.email "zhao2022-Ux@users.noreply.github.com"
-            git config --local user.name "zhao2022-Ux"
-            git add source/json/music.json
-            git diff --quiet && git diff --staged --quiet || git commit -m "chore: update music.json from API [skip ci]"
-            git push https://${{ secrets.PAT }}@github.com/zhao2022-Ux/music-xzy.git HEAD:master
+          git config --local user.email "zhao2022-Ux@users.noreply.github.com"
+          git config --local user.name "zhao2022-Ux"
+          git add source/json/music.json
+          git diff --quiet && git diff --staged --quiet || git commit -m "chore: update music.json from API [skip ci]"
+          git remote set-url origin https://${{ secrets.PAT }}@github.com/zhao2022-Ux/music-xzy.git
+          git push origin HEAD:main
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
