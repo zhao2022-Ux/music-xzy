@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "name": "Counting Stars",
+    "artist": "No Resolve/Saving Abel",
+    "url": "https://api.qijieya.cn/meting/?server=netease&type=url&id=2022644304",
+    "pic": "https://api.qijieya.cn/meting/?server=netease&type=pic&id=109951168311568091",
+    "lrc": "https://api.qijieya.cn/meting/?server=netease&type=lrc&id=2022644304"
+  }
+]
