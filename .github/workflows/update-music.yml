@@ -2,8 +2,6 @@ name: Update Music JSON and Deploy Hexo
 
 on:
   push:
-    paths:
-      - 'upload.txt'
 
 jobs:
   update-and-deploy:
