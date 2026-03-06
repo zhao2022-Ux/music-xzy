@@ -2,6 +2,8 @@ name: Update Music JSON and Deploy Hexo
 
 on:
   push:
+    paths:
+      - 'upload.txt'
 
 jobs:
   update-and-deploy:
@@ -9,6 +11,15 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
+        with:
+          persist-credentials: false  
+          fetch-depth: 0
+
+      - name: Configure Git with PAT
+        run: |
+          git config --local user.name "zhao2022-Ux"
+          git config --local user.email "zhao2022-Ux@users.noreply.github.com"
+          git remote set-url origin https://${{ secrets.PAT }}@github.com/zhao2022-Ux/music-xzy.git
 
       - name: Set up Python
         uses: actions/setup-python@v4
@@ -25,12 +36,8 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: 'chore: update music.json from API [skip ci]'
-          commit_user_name: 'zhao2022-Ux'
-          commit_user_email: 'zhao2022-Ux@users.noreply.github.com'
-          commit_author: 'zhao2022-Ux <zhao2022-Ux@users.noreply.github.com>'
-          branch: ${{ github.ref_name }} 
+          branch: ${{ github.ref_name }}
           file_pattern: source/json/music.json
-          github_token: ${{ secrets.PAT }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
